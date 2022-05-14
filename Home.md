@@ -1247,6 +1247,8 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
   const data = await query.read(); // 響應格式列如下方
 ```
 
+<br />
+
 #### 響應資料
 
 ##### (1) 信用卡一次付清與分期
@@ -1302,6 +1304,8 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
 }
 ```
 
+<br />
+
 ##### (2) 信用卡定期定額訂單
 
 ```js
@@ -1343,6 +1347,8 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
  }
 ```
 
+<br />
+
 ##### (3) WebATM 訂單
 
 ```js
@@ -1374,6 +1380,8 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
 }
 ```
 
+<br />
+
 ##### (4) ATM 訂單
 
 ```js
@@ -1404,6 +1412,8 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
 }
 ```
 
+<br />
+
 ##### (5) 超商代碼訂單
 
 ```js
@@ -1432,6 +1442,8 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
    // ...略
 }
 ```
+
+<br />
 
 ##### (6) 超商條碼訂單
 
@@ -1478,6 +1490,8 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
   const data = await query.read();
 ```
 
+<br />
+
 #### 響應資料
 
 ##### (1) ATM
@@ -1504,6 +1518,8 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
   }
 ```
 
+<br />
+
 ##### (2) 超商代碼
 
 ```js
@@ -1528,6 +1544,8 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
      RtnMsg: 'Get CVS Code Succeeded.',
   }
 ```
+
+<br />
 
 ##### (3) 超商條碼
 
@@ -1554,6 +1572,8 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
   }
 ```
 
+<br />
+
 ##### (4) 無法查詢者
 
 - **無法查詢**「信用卡」、「ATM」立即付款的資訊（`PaymentInfoQuery` 只適用查詢延遲付款訂單)
@@ -1570,8 +1590,6 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
 
 ### 3. 查詢信用卡定期定額訂單
 
-- 查詢類別: `CreditCardPeriodInfoQuery`
-
 ```ts
   import { Merchant, CreditCardPeriodInfoQuery } from 'node-ecpay-aio';
 
@@ -1584,57 +1602,63 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
   const data = await query.read();
 ```
 
-- 查詢「信用卡定期定額」付款資訊的 response data 範例
+<br />
 
-  ```js
-    {
-      MerchantID: '2000132',
-      MerchantTradeNo: 'a2394da5fa5c4ef6b0b',
-      TradeNo: '2204260959138173',
-      PeriodType: 'M',
-      Frequency: 1,
-      ExecTimes: 12,
-      TotalSuccessTimes: 1,
-      PeriodAmount: 100,
-      TotalSuccessAmount: 100,
-      RtnCode: 1,
-      ExecStatus: '1',
-      ExecLog: [
-        {
-          RtnCode: 1,
-          RtnMsg: '成功.',
-          TradeNo: '2204260959138173',
-          amount: 100,
-          auth_code: '777777',
-          gwsr: 11955800,
-          process_date: '2022/04/26 10:00:22',
-        },
-      ],
-      process_date: '2022/04/26 10:00:22',
-      amount: 100,
-      auth_code: '777777',
-      gwsr: 11955800,
-      card4no: '4444',
-      card6no: '431195',
-    }
-  ```
+#### 響應資料
+
+##### (1) 信用卡定期定額
+
+```js
+  {
+    MerchantID: '2000132',
+    MerchantTradeNo: 'a2394da5fa5c4ef6b0b',
+    TradeNo: '2204260959138173',
+    PeriodType: 'M',
+    Frequency: 1,
+    ExecTimes: 12,
+    TotalSuccessTimes: 1,
+    PeriodAmount: 100,
+    TotalSuccessAmount: 100,
+    RtnCode: 1,
+    ExecStatus: '1',
+    ExecLog: [
+      {
+        RtnCode: 1,
+        RtnMsg: '成功.',
+        TradeNo: '2204260959138173',
+        amount: 100,
+        auth_code: '777777',
+        gwsr: 11955800,
+        process_date: '2022/04/26 10:00:22',
+      },
+    ],
+    process_date: '2022/04/26 10:00:22',
+    amount: 100,
+    auth_code: '777777',
+    gwsr: 11955800,
+    card4no: '4444',
+    card6no: '431195',
+  }
+```
+
+<br />
+
+##### (2) 無法查詢者
 
 - **無法查詢**信用卡「一次付清」、「分期」付款資訊
 
-  ```js
-    {
-      MerchantID: '0',
-      MerchantTradeNo: null,
-      RtnCode: 10200047,
-      // ... 略
-    }
-  ```
+```js
+  {
+    MerchantID: '0',
+    MerchantTradeNo: null,
+    RtnCode: 10200047,
+    // ... 略
+  }
+```
 
 <br />
 
 ### 4. 查詢信用卡單筆明細紀錄
-
-- 查詢類別: `TradeV2Query`
 
 ```ts
   import { Merchant, TradeV2Query } from 'node-ecpay-aio';
@@ -1650,34 +1674,34 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
   const data = await query.read();
 ```
 
-- response data
+<br />
 
-  ```js
-  {
-    RtnMsg: "",
-    RtnValue: {
-      TradeID: '0015625112',
-      amount: 100,
-      clsamt: 100,
-      authtime: "2016/5/12 下午 07:09:17",
-      status: "已關帳"
-      close_data: [
-        {
-           status: "已關帳",
-           sno: "2782343",
-           amount: 100,
-           datetime: "2016/5/12 下午 08:00:00"
-        }
-      ]
-    },
-  }
-  ```
+#### 響應資料
+
+```js
+{
+  RtnMsg: "",
+  RtnValue: {
+    TradeID: '0015625112',
+    amount: 100,
+    clsamt: 100,
+    authtime: "2016/5/12 下午 07:09:17",
+    status: "已關帳"
+    close_data: [
+      {
+         status: "已關帳",
+         sno: "2782343",
+         amount: 100,
+         datetime: "2016/5/12 下午 08:00:00"
+      }
+    ]
+  },
+}
+```
 
 <br />
 
 ### 5. 下載特店對帳媒體檔
-
-- 查詢類別: `TradeNoAioQuery`
 
 ```ts
   import { Merchant, TradeNoAioQuery } from 'node-ecpay-aio';
@@ -1701,13 +1725,15 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
   const data: string = await query.read();  // csv檔
 ```
 
-- response data: 純文字 (.csv 檔)
+<br />
+
+#### 響應資料
+
+- 純文字 (.csv 檔)
 
 <br />
 
 ### 6. 下載信用卡撥款對帳資料檔
-
-- 查詢類別: `FundingReconDetail`
 
 ```ts
   import { Merchant, FundingReconDetail } from 'node-ecpay-aio';
@@ -1727,9 +1753,12 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
   const data: string = await query.read(); // csv檔
 ```
 
-- response data: 純文字 (.csv 檔)
-
 <br />
+
+#### 響應資料
+
+- 純文字 (.csv 檔)
+
 <br />
 <br />
 

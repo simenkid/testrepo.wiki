@@ -215,8 +215,6 @@ const merchant = new Merchant('Test', {
 
 **Examples:**
 
-<br />
-
 #### 1. 信用卡一次付清
 
 - 付款模式: 立即付款（須導向綠界結帳頁）
@@ -509,7 +507,9 @@ const merchant = new Merchant('Test', {
 
 **Examples:**
 
-#### 1. 訂單資料查詢 (`TradeInfoQuery`)
+#### 1. 訂單資料查詢
+
+- 查詢類別: `TradeInfoQuery`
 
 ```ts
   import { Merchant, TradeInfoQuery } from 'node-ecpay-aio';
@@ -738,7 +738,9 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-#### 2. ATM/CVS/BARCODE 取號結果查詢 (`PaymentInfoQuery`)
+#### 2. ATM/CVS/BARCODE 取號結果查詢
+
+- 查詢類別: `PaymentInfoQuery`
 
 ```ts
   import { Merchant, PaymentInfoQuery } from 'node-ecpay-aio';
@@ -838,7 +840,9 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-#### 3. 信用卡定期定額訂單查詢 (`CreditCardPeriodInfoQuery`)
+#### 3. 信用卡定期定額訂單查詢
+
+- 查詢類別: `CreditCardPeriodInfoQuery`
 
 ```ts
   import { Merchant, CreditCardPeriodInfoQuery } from 'node-ecpay-aio';
@@ -900,7 +904,9 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-#### 4. 查詢信用卡單筆明細紀錄 (`TradeV2Query`)
+#### 4. 查詢信用卡單筆明細紀錄
+
+- 查詢類別: `TradeV2Query`
 
 ```ts
   import { Merchant, TradeV2Query } from 'node-ecpay-aio';
@@ -941,7 +947,9 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-#### 5. 下載特店對帳媒體檔 (`TradeNoAioQuery`)
+#### 5. 下載特店對帳媒體檔
+
+- 查詢類別: `TradeNoAioQuery`
 
 ```ts
   import { Merchant, TradeNoAioQuery } from 'node-ecpay-aio';
@@ -969,7 +977,9 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-#### 6. 下載信用卡撥款對帳資料檔 (`FundingReconDetail`)
+#### 6. 下載信用卡撥款對帳資料檔
+
+- 查詢類別: `FundingReconDetail`
 
 ```ts
   import { Merchant, FundingReconDetail } from 'node-ecpay-aio';

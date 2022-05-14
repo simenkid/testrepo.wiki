@@ -91,8 +91,7 @@ import { Merchant } from 'node-ecpay-aio';
 
 ## 3.1 new Merchant()
 
-
-<br/>
+**Syntax:**
 
 `new Merchant(mode, config[, ecpayServiceUrls])`
 
@@ -152,7 +151,13 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-## 3.2 .createPayment(PaymentClass, baseParams, params)
+## 3.2 .createPayment()
+
+**Syntax:**
+
+`merchant.createPayment(PaymentClass, baseParams, params)`
+
+<br />
 
 建立付款方式的工廠方法。建立時請注入要使用的 PaymentClass，並準備好每一種付款方式都要填寫的基本參數 `baseParams`，以及屬於個別付款方式的專屬參數 `params`。
 
@@ -440,7 +445,13 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-## 3.3 .createQuery(QueryClass, params)
+## 3.3 .createQuery()
+
+**Syntax:**
+
+`merchant.createQuery(QueryClass, params)`
+
+<br />
 
 建立交易資料查詢的工廠方法。建立時請注入要使用的 QueryClass，並準備好每一種查詢要填寫的參數 `params`。建立的 QueryClass 實例具有 `.read()` 的非同步方法可以向綠界服務發起查詢請求。Query 是冪等操作。
 
@@ -960,6 +971,12 @@ const merchant = new Merchant('Test', {
 <br />
 
 ## 3.4 .createAction(ActionClass, params)
+
+**Syntax:**
+
+`merchant.createAction(ActionClass, params)`
+
+<br />
 
 建立操作的工廠方法。建立時請注入要使用的 ActionClass，並準備好每一種操作要填寫的參數 `params`。建立的 ActionClass 實例具有 `.execute()` 的非同步方法可以向綠界服務發起遠端操作請求。Action 是非冪等操作。
 

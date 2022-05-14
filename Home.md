@@ -131,7 +131,7 @@ import { Merchant } from 'node-ecpay-aio';
 
 <br />
 
-### Examples
+**Examples:**
 
 ```ts
 import { Merchant } from 'node-ecpay-aio';
@@ -213,7 +213,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-### Examples
+**Examples:**
 
 <br />
 
@@ -507,7 +507,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-### Examples
+**Examples:**
 
 #### 1. 訂單資料查詢 (`TradeInfoQuery`)
 
@@ -1030,7 +1030,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-### Examples
+**Examples:**
 
 #### 1. 信用卡關帳、請退款作業 (`DoAction`)
 
@@ -1101,7 +1101,7 @@ const result = await action.execute(); // {}
 
 - (_String_): html redirect post form
 
-### Examples
+**Examples:**
 
 #### 1. 不開立電子發票
 
@@ -1203,7 +1203,7 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
 
 <br />
 
-### Examples
+**Examples:**
 
 ```ts
 const result = await query.read();
@@ -1230,7 +1230,7 @@ const result = await query.read();
 
 <br />
 
-### Examples
+**Examples:**
 
 ```ts
 const reuslt = action.execute();

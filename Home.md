@@ -386,7 +386,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-#### 7. 超商條碼付款 (`BARCODEPayment`)
+#### 7. 超商條碼付款
 
 - 付款模式: 延遲付款（可選擇是否導向綠界結帳頁）
 - 付款類別: `BARCODEPayment`
@@ -435,7 +435,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-#### 9. 由使用者在付款頁面自選付款方式
+#### 9. 使用者自選付款方式
 
 - 付款模式: 立即付款/延遲付款（須導向綠界結帳頁）
 - 付款類別: `ALLPayment`

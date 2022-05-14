@@ -1007,7 +1007,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-## 3.4 .createAction(ActionClass, params)
+## 3.4 .createAction()
 
 **Syntax:**
 
@@ -1042,7 +1042,9 @@ const merchant = new Merchant('Test', {
 
 **Examples:**
 
-#### 1. 信用卡關帳、請退款作業 (`DoAction`)
+#### 1. 信用卡關帳、請退款
+
+- 操作類別: `DoAction`
 
 ```ts
   const action = merchant.createAction(DoAction, {
@@ -1068,7 +1070,9 @@ const merchant = new Merchant('Test', {
   }
   ```
 
-#### 2. 信用卡定期定額訂單作業 (`CreditCardPeriodAction`)
+#### 2. 信用卡定期定額訂單作業
+
+- 操作類別: `CreditCardPeriodAction`
 
 ```ts
 const action = merchant.createAction(CreditCardPeriodAction, {
@@ -1097,10 +1101,18 @@ const result = await action.execute(); // {}
 
 # 4. Payment Class
 
-## 4.1 .checkout([invoice])
+## 4.1 .checkout()
+
+**Syntax:**
+
+`payment.checkout([invoice])`
+
+<br />
 
 所有的 Payment Classes 都有 `.checkout()` 的結帳方法。
 如果需要開立電子發票，請於結帳時帶入發票參數 `chekcout(invoice)`。如不開立發票，直接執行`checkout()`即可。
+
+<br />
 
 **Arguments:**
 
@@ -1200,6 +1212,12 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
 
 ## 5.1 .read()
 
+**Syntax:**
+
+`query.read()`
+
+<br />
+
 所有的 Query Classes 都有 `.read()` 的查詢資料讀取方法。
 
 **Arguments:**
@@ -1227,6 +1245,12 @@ const result = await query.read();
 # 6. Action Class
 
 ## 6.1 .execute()
+
+**Syntax:**
+
+`action.execute()`
+
+<br />
 
 所有的 Action Classes 都有 `.execute()` 的執行操作方法。
 

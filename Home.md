@@ -1233,12 +1233,499 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
 
 **Examples:**
 
+#### 1. 建立並執行查詢
+
 ```ts
-const result = await query.read();
+  import { Merchant, TradeInfoQuery } from 'node-ecpay-aio';
+
+  const merchant = new Merchant(...);
+
+  const query = merchant.createQuery(TradeInfoQuery, {
+    MerchantTradeNo: 'tn12345678'
+  });
+
+  const data = await query.read(); // 響應格式列如下方
 ```
 
-- 各種不同查詢的回傳結果資料請參考 `createQuery()` API 說明。
+#### 2. 信用卡一次付清、信用卡分期訂單資料
 
+```js
+{
+    CheckMacValue: 'ABCD...',
+    MerchantID: '2000132',
+    StoreID: '',
+    MerchantTradeNo: '4e5c882cab5a4796be7f',
+    ItemName: '手機/平板 鋁合金桌面支架 | 人體工 學追劇必備#',
+    CustomField1: '',
+    CustomField2: '',
+    CustomField3: '',
+    CustomField4: '',
+    TradeNo: '2204261428508660',
+    TradeDate: '2022/04/26 14:28:50',
+    TradeAmt: 1440,
+    TradeStatus: '1',
+    HandlingCharge: 29,
+    PaymentDate: '2022/04/26 14:29:15',
+    PaymentType: 'Credit_CreditCard',
+    PaymentTypeChargeFee: 29,
+    // 以下欄位只有當結帳時 baseParams.NeedExtraPaidInfo 設 'Y' 才有
+    // 故不一定會在響應資料中出現
+    // 以下欄位和信用卡交易方式有關
+    process_date: '2022/04/27 17:19:44',
+    amount: 1440,
+    auth_code: '777777',
+    gwsr: 11718189,
+    eci: 0,
+    card4no: '2222',
+    card6no: '431195',
+    // 以下欄位和此交易方式無關
+    ATMAccBank: '',
+    ATMAccNo: '',
+    WebATMBankName: '',
+    WebATMAccBank: '',
+    WebATMAccNo: '',
+    PayFrom: '',
+    PaymentNo: '',
+    red_dan: '',
+    red_de_amt: '',
+    red_ok_amt: '',
+    red_yet: '',
+    staed: '',
+    stage: '',
+    stast: '',
+    // 以下官方已棄用
+    AlipayID: '',
+    AlipayTradeNo: '',
+    TenpayTradeNo: '',
+}
+```
+
+#### 3. 信用卡定期定額訂單響應資料
+
+```js
+ {
+   CheckMacValue: 'ABCD...',
+   MerchantID: '2000132',
+   StoreID: '',
+   MerchantTradeNo: '20211026001969730',
+   ItemName: 'test       200 新台幣 x 1',
+   CustomField1: '',
+   CustomField2: '',
+   CustomField3: '',
+   CustomField4: '',
+   TradeNo: '2110261713558708',
+   TradeDate: '2021/10/26 17:13:55',
+   TradeAmt: 200,
+   TradeStatus: '1',
+   HandlingCharge: 5,
+   PaymentDate: '2021/10/26 17:14:27',
+   PaymentType: 'Credit_CreditCard',
+   PaymentTypeChargeFee: 5,
+   PeriodType: 'D',
+   Frequency: 91,
+   ExecTimes: 999,
+   TotalSuccessTimes: 3,
+   PeriodAmount: 200,
+   TotalSuccessAmount: 600,
+   // 以下欄位和信用卡交易方式有關
+   process_date: '2021/10/26 17:14:27',
+   amount: 200,
+   auth_code: '777777',
+   gwsr: 11718189,
+   card4no: '2222',
+   card6no: '431195',
+   eci: '',  // 當非數字時，保持空值(空字串)
+   // 其餘欄位和此交易方式無關, 也不一定會出現
+   // 所有欄位請參考上方完整的 response data 格式
+   // ...略
+ }
+```
+
+#### 4. WebATM 訂單響應資料
+
+```js
+{
+
+   CheckMacValue: 'ABCD...',
+   MerchantID: '2000132',
+   StoreID: '',
+   MerchantTradeNo: '20220426133333',
+   ItemName: '湊町十六－打go嚴選-【黑水】雙鬥茶 200 元 x 2#運費 137 元 x 1',
+   CustomField1: '商家統一編號：83269087',
+   CustomField2: '',
+   CustomField3: '',
+   CustomField4: '',
+   TradeNo: '2204261333378539',
+   TradeDate: '2022/04/26 13:33:37',
+   TradeAmt: '537',
+   TradeStatus: '1',
+   HandlingCharge: '10',
+   PaymentDate: '2022/04/26 13:33:45',
+   PaymentType: 'WebATM_TAISHIN',
+   PaymentTypeChargeFee: '10',
+   WebATMBankName: '',
+   WebATMAccBank: '812',
+   WebATMAccNo: '15646',
+   // 其餘欄位和此交易方式無關, 也不一定會出現
+   // 所有欄位請參考上方完整的 response data 格式
+   // ...略
+}
+```
+
+#### 5. ATM 訂單響應資料
+
+```js
+{
+   CheckMacValue: 'ABCD...',
+   MerchantID: '2000132',
+   StoreID: '',
+   MerchantTradeNo: 'N22042600020513',
+   ItemName:
+     '日本金鳥-吊掛式蚊香盤一般尺寸 173 元 X1#雙龍牌 日式兒童前開式雨衣-XS/S/M/L 136 元 X1',
+   CustomField1: '',
+   CustomField2: '',
+   CustomField3: 'N22042600020',
+   CustomField4: 'ATM',
+   TradeNo: '2204261421418645',
+   TradeDate: '2022/04/26 14:21:41',
+   TradeAmt: 409,
+   TradeStatus: '0',
+   HandlingCharge: '10',
+   PaymentDate: '',
+   PaymentType: 'ATM_LAND',
+   PaymentTypeChargeFee: 10,
+   ATMAccBank: '',
+   ATMAccNo: '',
+   // 其餘欄位和此交易方式無關, 也不一定會出現
+   // 所有欄位請參考上方完整的 response data 格式
+   // ...略
+}
+```
+
+#### 6. 超商代碼訂單響應資料
+
+```js
+{
+   CheckMacValue: 'ABCD...',
+   MerchantID: '2000132',
+   StoreID: '',
+   MerchantTradeNo: '2204220310222',
+   ItemName: '顥陽蘭坊 5000 TWD x 1',
+   CustomField1: '',
+   CustomField2: '',
+   CustomField3: '',
+   CustomField4: '',
+   TradeNo: '2204261439048696',
+   TradeDate: '2022/04/26 14:39:04',
+   TradeAmt: 200,
+   TradeStatus: '1',
+   HandlingCharge: '0',
+   PaymentNo: 'LLL22112732600',
+   PaymentDate: '2022/04/22 14:11:30',
+   PaymentType: 'CVS_CVS',
+   PayFrom: 'ibon',
+   PaymentTypeChargeFee: 0,
+   // 其餘欄位和此交易方式無關, 也不一定會出現
+   // 所有欄位請參考上方完整的 response data 格式
+   // ...略
+}
+```
+
+#### 6. 超商條碼訂單響應資料
+
+```js
+{
+   CheckMacValue: 'ABCD...',
+   MerchantID: '2000132',
+   StoreID: '',
+   MerchantTradeNo: '2204220310222',
+   ItemName: '顥陽蘭坊 5000 TWD x 1',
+   CustomField1: '',
+   CustomField2: '',
+   CustomField3: '',
+   CustomField4: '',
+   TradeNo: '2204261439048696',
+   TradeDate: '2022/04/26 14:39:04',
+   TradeAmt: 200,
+   TradeStatus: '1',
+   HandlingCharge: 0,
+   PaymentNo: 'LLL22112732600',
+   PaymentDate: '2022/04/22 14:11:30',
+   PaymentType: 'BARCODE_BARCODE',
+   PayFrom: 'family',
+   PaymentTypeChargeFee: 0,
+   // 其餘欄位和此交易方式無關, 也不一定會出現
+   // 所有欄位請參考上方完整的 response data 格式
+   // ...略
+}
+```
+
+<br />
+
+#### 2. 查詢延遲付款取號結果
+
+- 查詢類別: `PaymentInfoQuery`
+
+```ts
+  import { Merchant, PaymentInfoQuery } from 'node-ecpay-aio';
+
+  const merchant = new Merchant(...);
+
+  const query = merchant.createQuery(PaymentInfoQuery, {
+    MerchantTradeNo: 'tn12345678'
+  });
+
+  const data = await query.read();
+```
+
+- 查詢「ATM」付款資訊的 response data 範例
+
+  ```js
+    {
+       CheckMacValue: 'ABCD...',
+       MerchantID: '2000132',
+       StoreID: '',
+       MerchantTradeNo: 'N22042600020513',
+       CustomField1: '',
+       CustomField2: '',
+       CustomField3: 'N22042600020',
+       CustomField4: 'ATM',
+       TradeNo: '2204261421418645',
+       TradeDate: '2022/04/26 14:21:51',
+       TradeAmt: 409,
+       PaymentType: 'ATM_LAND',
+       ExpireDate: '2022/04/29',
+       BankCode: '005',
+       vAccount: '5219111913209840',
+       RtnCode: 2,
+       RtnMsg: 'Get VirtualAccount Succeeded',
+    }
+  ```
+
+- 查詢「CVS」付款資訊的 response data 範例
+
+  ```js
+    {
+       CheckMacValue: 'ABCD...',
+       MerchantID: '2000132',
+       StoreID: '',
+       MerchantTradeNo: '7c80cdef716c4a2998d',
+       CustomField1: '',
+       CustomField2: '',
+       CustomField3: '',
+       CustomField4: '',
+       TradeNo: '2204261439048696',
+       TradeDate: '2022/04/26 14:39:30',
+       TradeAmt: 200,
+       PaymentType: 'CVS_CVS',
+       ExpireDate: '2022/05/03 14:39:30',
+       PaymentNo: 'LLL22116735498',
+       PaymentURL:
+         'https://payment-stage.ecpay.com.tw/PaymentRule/CVSBarCode?PaymentNo=LLL22116735498',
+       RtnCode: 10100073,
+       RtnMsg: 'Get CVS Code Succeeded.',
+    }
+  ```
+
+- 查詢「BARCODE」付款資訊的 response data 範例
+
+  ```js
+    {
+       CheckMacValue: 'ABCD...',
+       MerchantID: '2000132',
+       StoreID: '',
+       MerchantTradeNo: 'CK20220426401292',
+       CustomField1: '',
+       CustomField2: '',
+       CustomField3: '',
+       CustomField4: '',
+       TradeNo: '2204261401048597',
+       TradeDate: '2022/04/26 14:02:17',
+       TradeAmt: 1500,
+       PaymentType: 'BARCODE_BARCODE',
+       ExpireDate: '2022/05/03 14:39:30',
+       Barcode1: '1105036EA',
+       Barcode2: '3453011539919569',
+       Barcode3: '042677000001500',
+       RtnCode: 10100073,
+       RtnMsg: 'Get CVS Code Succeeded.',
+    }
+  ```
+
+- **無法查詢**「信用卡」、「ATM」立即付款的資訊（PaymentInfoQuery 只能查延遲付款類的)
+
+  ```js
+    {
+       // ... 略
+       RtnCode: 10200047,
+       RtnMsg: 'Cant not find the trade data.',
+    }
+  ```
+
+<br />
+
+#### 3. 查詢信用卡定期定額訂單
+
+- 查詢類別: `CreditCardPeriodInfoQuery`
+
+```ts
+  import { Merchant, CreditCardPeriodInfoQuery } from 'node-ecpay-aio';
+
+  const merchant = new Merchant(...);
+
+  const query = merchant.createQuery(CreditCardPeriodInfoQuery, {
+    MerchantTradeNo: 'tn12345678'
+  });
+
+  const data = await query.read();
+```
+
+- 查詢「信用卡定期定額」付款資訊的 response data 範例
+
+  ```js
+    {
+      MerchantID: '2000132',
+      MerchantTradeNo: 'a2394da5fa5c4ef6b0b',
+      TradeNo: '2204260959138173',
+      PeriodType: 'M',
+      Frequency: 1,
+      ExecTimes: 12,
+      TotalSuccessTimes: 1,
+      PeriodAmount: 100,
+      TotalSuccessAmount: 100,
+      RtnCode: 1,
+      ExecStatus: '1',
+      ExecLog: [
+        {
+          RtnCode: 1,
+          RtnMsg: '成功.',
+          TradeNo: '2204260959138173',
+          amount: 100,
+          auth_code: '777777',
+          gwsr: 11955800,
+          process_date: '2022/04/26 10:00:22',
+        },
+      ],
+      process_date: '2022/04/26 10:00:22',
+      amount: 100,
+      auth_code: '777777',
+      gwsr: 11955800,
+      card4no: '4444',
+      card6no: '431195',
+    }
+  ```
+
+- **無法查詢**信用卡「一次付清」、「分期」付款資訊
+
+  ```js
+    {
+      MerchantID: '0',
+      MerchantTradeNo: null,
+      RtnCode: 10200047,
+      // ... 略
+    }
+  ```
+
+<br />
+
+#### 4. 查詢信用卡單筆明細紀錄
+
+- 查詢類別: `TradeV2Query`
+
+```ts
+  import { Merchant, TradeV2Query } from 'node-ecpay-aio';
+
+  const merchant = new Merchant(...);
+
+  const query = merchant.createQuery(TradeV2Query, {
+    CreditRefundId: 10123456,  // baseParams.NeedExtraPaidInfo = 'Y' 時取得詳情中的 gwsr 值即是此 Id
+    CreditAmount: 500,
+    CreditCheckCode: 59997889  // 商家檢查碼, 後台 > 信用卡收單 > 信用卡授權資訊可查到
+  });
+
+  const data = await query.read();
+```
+
+- response data
+
+  ```js
+  {
+    RtnMsg: "",
+    RtnValue: {
+      TradeID: '0015625112',
+      amount: 100,
+      clsamt: 100,
+      authtime: "2016/5/12 下午 07:09:17",
+      status: "已關帳"
+      close_data: [
+        {
+           status: "已關帳",
+           sno: "2782343",
+           amount: 100,
+           datetime: "2016/5/12 下午 08:00:00"
+        }
+      ]
+    },
+  }
+  ```
+
+<br />
+
+#### 5. 下載特店對帳媒體檔
+
+- 查詢類別: `TradeNoAioQuery`
+
+```ts
+  import { Merchant, TradeNoAioQuery } from 'node-ecpay-aio';
+
+  const merchant = new Merchant(...);
+
+  const query = merchant.createQuery(TradeNoAioQuery, {
+    // 必填
+    DateType: '2', // '2'(付款日) | '4'(撥款日) | '6'(訂單日)
+    BeginDate: '2022-04-25',
+    EndDate: '2022-04-26',
+    MediaFormated: '1', // '0'(舊格式) | '1'(新格式)
+    // 選填
+    PaymentType: '01', // '01'(信用卡) | '02'(WebATM) | '03'(ATM) | '04'(CVS) | '05'(BARCODE) | '10'(全家立即儲) | '11'(圓夢彈性分期);
+    PlatformStatus: undefined, // undefined(全部) | '1'(一般) | '2'(平台)
+    PaymentStatus: '0', // undefined(全部) | '0'(未付款) | '1'(已付款) | '2'(訂單失敗)
+    AllocateStatus: undefined, //  undefined(全部) | '0'(未撥款) | '1'(已撥款)
+    CharSet: '1', // undefeind(Server預設) | '1'(Big5) | '2'(utf8);
+  });
+
+  const data: string = await query.read();  // csv檔
+```
+
+- response data: 純文字 (.csv 檔)
+
+<br />
+
+#### 6. 下載信用卡撥款對帳資料檔
+
+- 查詢類別: `FundingReconDetail`
+
+```ts
+  import { Merchant, FundingReconDetail } from 'node-ecpay-aio';
+
+  const merchant = new Merchant(...);
+
+  const query = merchant.createQuery(FundingReconDetail, {
+    // 必填
+    PayDateType: 'fund', // 'fund'(依結算日) | 'close'(依關帳日) | 'enter'(依撥款日)
+    StartDate: '2022-04-25',
+    EndDate: '2022-04-26',
+    MediaFormated: '1', // '0'(舊格式) | '1'(新格式)
+    // 選填
+    CharSet: '1', // undefeind(Server預設) | '1'(Big5) | '2'(utf8);
+  });
+
+  const data: string = await query.read(); // csv檔
+```
+
+- response data: 純文字 (.csv 檔)
+
+<br />
 <br />
 <br />
 

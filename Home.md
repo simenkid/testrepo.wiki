@@ -1247,9 +1247,9 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
   const data = await query.read(); // 響應格式列如下方
 ```
 
-#### 查詢訂單響應資料
+#### 響應資料
 
-##### 1. 信用卡一次付清、信用卡分期
+##### 1. 信用卡一次付清與分期
 
 ```js
 {

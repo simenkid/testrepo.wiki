@@ -217,7 +217,10 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-#### 1. 信用卡一次付清 (`CreditOneTimePayment`)
+#### 1. 信用卡一次付清
+
+- 付款模式: 立即付款（須導向綠界結帳頁）
+- 付款類別: `CreditOneTimePayment`
 
 ```ts
   import { Merchant, CreditOneTimePayment } from 'node-ecpay-aio';
@@ -250,7 +253,10 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-#### 2. 信用卡分期付款 (`CreditDividePayment`)
+#### 2. 信用卡分期付款
+
+- 付款模式: 立即付款（須導向綠界結帳頁）
+- 付款類別: `CreditDividePayment`
 
 ```ts
   import { Merchant, CreditDividePayment } from 'node-ecpay-aio';
@@ -275,7 +281,10 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-#### 3. 信用卡定期定額 (`CreditPeriodPayment`)
+#### 3. 信用卡定期定額
+
+- 付款模式: 立即付款（須導向綠界結帳頁）
+- 付款類別: `CreditPeriodPayment`
 
 ```ts
   import { Merchant, CreditPeriodPayment } from 'node-ecpay-aio';
@@ -304,7 +313,10 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-#### 4. WebATM 付款 (`WebATMPayment`)
+#### 4. WebATM 付款
+
+- 付款模式: 立即付款（須導向綠界結帳頁）
+- 付款類別: `WebATMPayment`
 
 ```ts
   import { Merchant, WebATMPayment } from 'node-ecpay-aio';
@@ -322,7 +334,10 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-#### 5. ATMPayment 付款 (`ATMPayment`)
+#### 5. ATMPayment 付款
+
+- 付款模式: 延遲付款（可選擇是否導向綠界結帳頁）
+- 付款類別: `ATMPayment`
 
 ```ts
   import { Merchant, ATMPayment } from 'node-ecpay-aio';
@@ -343,7 +358,10 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-#### 6. 超商代碼付款 (`CVSPayment`)
+#### 6. 超商代碼付款
+
+- 付款模式: 延遲付款（可選擇是否導向綠界結帳頁）
+- 付款類別: `CVSPayment`
 
 ```ts
   import { Merchant, CVSPayment } from 'node-ecpay-aio';
@@ -370,6 +388,9 @@ const merchant = new Merchant('Test', {
 
 #### 7. 超商條碼付款 (`BARCODEPayment`)
 
+- 付款模式: 延遲付款（可選擇是否導向綠界結帳頁）
+- 付款類別: `BARCODEPayment`
+
 ```ts
   import { Merchant, BARCODEPayment } from 'node-ecpay-aio';
 
@@ -393,7 +414,10 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-#### 8. Android Pay (GooglePay) (`AndroidPayPayment`) - 綠界目前停止服務
+#### 8. Android Pay (GooglePay)
+
+- 付款模式: 立即付款（AIO 目前已停止本服務）
+- 付款類別: `AndroidPayPayment`
 
 ```ts
   import { Merchant, AndroidPayPayment } from 'node-ecpay-aio';
@@ -411,7 +435,10 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-#### 9. 由使用者在付款頁面自選付款方式 (`ALLPayment`)
+#### 9. 由使用者在付款頁面自選付款方式
+
+- 付款模式: 立即付款/延遲付款（須導向綠界結帳頁）
+- 付款類別: `ALLPayment`
 
 ```ts
   import { Merchant, ALLPayment } from 'node-ecpay-aio';

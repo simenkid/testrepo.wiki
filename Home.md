@@ -474,7 +474,7 @@ const merchant = new Merchant('Test', {
 
 **Syntax:**
 
-`merchant.createQuery(QueryClass, params)`
+### `merchant.createQuery(QueryClass, params)`
 
 <br />
 

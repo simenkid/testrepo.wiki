@@ -507,7 +507,7 @@ const merchant = new Merchant('Test', {
 
 **Examples:**
 
-#### 1. 訂單資料
+#### 1. 查詢訂單資料
 
 - 查詢類別: `TradeInfoQuery`
 
@@ -738,7 +738,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-#### 2. 延遲付款取號結果
+#### 2. 查詢延遲付款取號結果
 
 - 查詢類別: `PaymentInfoQuery`
 
@@ -840,7 +840,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-#### 3. 信用卡定期定額訂單
+#### 3. 查詢信用卡定期定額訂單
 
 - 查詢類別: `CreditCardPeriodInfoQuery`
 
@@ -904,7 +904,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-#### 4. 信用卡單筆明細紀錄
+#### 4. 查詢信用卡單筆明細紀錄
 
 - 查詢類別: `TradeV2Query`
 

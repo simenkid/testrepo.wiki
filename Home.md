@@ -93,7 +93,9 @@ import { Merchant } from 'node-ecpay-aio';
 
 **Syntax:**
 
-`new Merchant(mode, config[, ecpayServiceUrls])`
+```ts
+new Merchant(mode, config[, ecpayServiceUrls])
+```
 
 <br />
 
@@ -155,7 +157,9 @@ const merchant = new Merchant('Test', {
 
 **Syntax:**
 
-`merchant.createPayment(PaymentClass, baseParams, params)`
+```ts
+merchant.createPayment(PaymentClass, baseParams, params)
+```
 
 <br />
 
@@ -474,7 +478,9 @@ const merchant = new Merchant('Test', {
 
 **Syntax:**
 
-`merchant.createQuery(QueryClass, params)`
+```ts
+merchant.createQuery(QueryClass, params)
+```
 
 <br />
 
@@ -645,7 +651,9 @@ const merchant = new Merchant('Test', {
 
 **Syntax:**
 
-`merchant.createAction(ActionClass, params)`
+```ts
+merchant.createAction(ActionClass, params)
+```
 
 <br />
 
@@ -739,7 +747,9 @@ const result = await action.execute(); // {}
 
 **Syntax:**
 
-`payment.checkout([invoice])`
+```ts
+payment.checkout([invoice])
+```
 
 <br />
 
@@ -848,7 +858,9 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
 
 **Syntax:**
 
-`query.read()`
+```ts
+query.read()
+```
 
 <br />
 
@@ -1402,7 +1414,9 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
 
 **Syntax:**
 
-`action.execute()`
+```ts
+action.execute()
+```
 
 <br />
 

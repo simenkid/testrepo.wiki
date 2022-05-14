@@ -1233,7 +1233,7 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
 
 **Examples:**
 
-#### 1. 建立並執行查詢
+#### 1. 查詢訂單
 
 ```ts
   import { Merchant, TradeInfoQuery } from 'node-ecpay-aio';
@@ -1247,7 +1247,7 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
   const data = await query.read(); // 響應格式列如下方
 ```
 
-#### 2. 信用卡一次付清、信用卡分期訂單資料
+##### 信用卡一次付清、信用卡分期
 
 ```js
 {
@@ -1300,7 +1300,7 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
 }
 ```
 
-#### 3. 信用卡定期定額訂單響應資料
+##### 信用卡定期定額訂單
 
 ```js
  {
@@ -1341,7 +1341,7 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
  }
 ```
 
-#### 4. WebATM 訂單響應資料
+##### WebATM 訂單
 
 ```js
 {
@@ -1372,7 +1372,7 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
 }
 ```
 
-#### 5. ATM 訂單響應資料
+##### ATM 訂單
 
 ```js
 {
@@ -1402,7 +1402,7 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
 }
 ```
 
-#### 6. 超商代碼訂單響應資料
+##### 超商代碼訂單
 
 ```js
 {
@@ -1431,7 +1431,7 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
 }
 ```
 
-#### 6. 超商條碼訂單響應資料
+##### 超商條碼訂單
 
 ```js
 {

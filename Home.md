@@ -1249,7 +1249,7 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
 
 #### 響應資料
 
-##### 1. 信用卡一次付清與分期
+##### (1) 信用卡一次付清與分期
 
 ```js
 {
@@ -1302,7 +1302,7 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
 }
 ```
 
-##### 2. 信用卡定期定額訂單
+##### (2) 信用卡定期定額訂單
 
 ```js
  {
@@ -1343,7 +1343,7 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
  }
 ```
 
-##### 3. WebATM 訂單
+##### (3) WebATM 訂單
 
 ```js
 {
@@ -1374,7 +1374,7 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
 }
 ```
 
-##### 4. ATM 訂單
+##### (4) ATM 訂單
 
 ```js
 {
@@ -1404,7 +1404,7 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
 }
 ```
 
-##### 5. 超商代碼訂單
+##### (5) 超商代碼訂單
 
 ```js
 {
@@ -1433,7 +1433,7 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
 }
 ```
 
-##### 6. 超商條碼訂單
+##### (6) 超商條碼訂單
 
 ```js
 {
@@ -1464,9 +1464,7 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
 
 <br />
 
-#### 2. 查詢延遲付款取號結果
-
-- 查詢類別: `PaymentInfoQuery`
+### 2. 查詢延遲付款取號結果
 
 ```ts
   import { Merchant, PaymentInfoQuery } from 'node-ecpay-aio';
@@ -1480,93 +1478,97 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
   const data = await query.read();
 ```
 
-- 查詢「ATM」付款資訊的 response data 範例
+#### 響應資料
 
-  ```js
-    {
-       CheckMacValue: 'ABCD...',
-       MerchantID: '2000132',
-       StoreID: '',
-       MerchantTradeNo: 'N22042600020513',
-       CustomField1: '',
-       CustomField2: '',
-       CustomField3: 'N22042600020',
-       CustomField4: 'ATM',
-       TradeNo: '2204261421418645',
-       TradeDate: '2022/04/26 14:21:51',
-       TradeAmt: 409,
-       PaymentType: 'ATM_LAND',
-       ExpireDate: '2022/04/29',
-       BankCode: '005',
-       vAccount: '5219111913209840',
-       RtnCode: 2,
-       RtnMsg: 'Get VirtualAccount Succeeded',
-    }
-  ```
+##### (1) ATM
 
-- 查詢「CVS」付款資訊的 response data 範例
+```js
+  {
+     CheckMacValue: 'ABCD...',
+     MerchantID: '2000132',
+     StoreID: '',
+     MerchantTradeNo: 'N22042600020513',
+     CustomField1: '',
+     CustomField2: '',
+     CustomField3: 'N22042600020',
+     CustomField4: 'ATM',
+     TradeNo: '2204261421418645',
+     TradeDate: '2022/04/26 14:21:51',
+     TradeAmt: 409,
+     PaymentType: 'ATM_LAND',
+     ExpireDate: '2022/04/29',
+     BankCode: '005',
+     vAccount: '5219111913209840',
+     RtnCode: 2,
+     RtnMsg: 'Get VirtualAccount Succeeded',
+  }
+```
 
-  ```js
-    {
-       CheckMacValue: 'ABCD...',
-       MerchantID: '2000132',
-       StoreID: '',
-       MerchantTradeNo: '7c80cdef716c4a2998d',
-       CustomField1: '',
-       CustomField2: '',
-       CustomField3: '',
-       CustomField4: '',
-       TradeNo: '2204261439048696',
-       TradeDate: '2022/04/26 14:39:30',
-       TradeAmt: 200,
-       PaymentType: 'CVS_CVS',
-       ExpireDate: '2022/05/03 14:39:30',
-       PaymentNo: 'LLL22116735498',
-       PaymentURL:
-         'https://payment-stage.ecpay.com.tw/PaymentRule/CVSBarCode?PaymentNo=LLL22116735498',
-       RtnCode: 10100073,
-       RtnMsg: 'Get CVS Code Succeeded.',
-    }
-  ```
+##### (2) 超商代碼
 
-- 查詢「BARCODE」付款資訊的 response data 範例
+```js
+  {
+     CheckMacValue: 'ABCD...',
+     MerchantID: '2000132',
+     StoreID: '',
+     MerchantTradeNo: '7c80cdef716c4a2998d',
+     CustomField1: '',
+     CustomField2: '',
+     CustomField3: '',
+     CustomField4: '',
+     TradeNo: '2204261439048696',
+     TradeDate: '2022/04/26 14:39:30',
+     TradeAmt: 200,
+     PaymentType: 'CVS_CVS',
+     ExpireDate: '2022/05/03 14:39:30',
+     PaymentNo: 'LLL22116735498',
+     PaymentURL:
+       'https://payment-stage.ecpay.com.tw/PaymentRule/CVSBarCode?PaymentNo=LLL22116735498',
+     RtnCode: 10100073,
+     RtnMsg: 'Get CVS Code Succeeded.',
+  }
+```
 
-  ```js
-    {
-       CheckMacValue: 'ABCD...',
-       MerchantID: '2000132',
-       StoreID: '',
-       MerchantTradeNo: 'CK20220426401292',
-       CustomField1: '',
-       CustomField2: '',
-       CustomField3: '',
-       CustomField4: '',
-       TradeNo: '2204261401048597',
-       TradeDate: '2022/04/26 14:02:17',
-       TradeAmt: 1500,
-       PaymentType: 'BARCODE_BARCODE',
-       ExpireDate: '2022/05/03 14:39:30',
-       Barcode1: '1105036EA',
-       Barcode2: '3453011539919569',
-       Barcode3: '042677000001500',
-       RtnCode: 10100073,
-       RtnMsg: 'Get CVS Code Succeeded.',
-    }
-  ```
+##### (3) 超商條碼
 
-- **無法查詢**「信用卡」、「ATM」立即付款的資訊（PaymentInfoQuery 只能查延遲付款類的)
+```js
+  {
+     CheckMacValue: 'ABCD...',
+     MerchantID: '2000132',
+     StoreID: '',
+     MerchantTradeNo: 'CK20220426401292',
+     CustomField1: '',
+     CustomField2: '',
+     CustomField3: '',
+     CustomField4: '',
+     TradeNo: '2204261401048597',
+     TradeDate: '2022/04/26 14:02:17',
+     TradeAmt: 1500,
+     PaymentType: 'BARCODE_BARCODE',
+     ExpireDate: '2022/05/03 14:39:30',
+     Barcode1: '1105036EA',
+     Barcode2: '3453011539919569',
+     Barcode3: '042677000001500',
+     RtnCode: 10100073,
+     RtnMsg: 'Get CVS Code Succeeded.',
+  }
+```
 
-  ```js
-    {
-       // ... 略
-       RtnCode: 10200047,
-       RtnMsg: 'Cant not find the trade data.',
-    }
-  ```
+##### (4) 無法查詢者
+
+- **無法查詢**「信用卡」、「ATM」立即付款的資訊（`PaymentInfoQuery` 只適用查詢延遲付款訂單)
+
+```js
+  {
+     // ... 略
+     RtnCode: 10200047,
+     RtnMsg: 'Cant not find the trade data.',
+  }
+```
 
 <br />
 
-#### 3. 查詢信用卡定期定額訂單
+### 3. 查詢信用卡定期定額訂單
 
 - 查詢類別: `CreditCardPeriodInfoQuery`
 
@@ -1630,7 +1632,7 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
 
 <br />
 
-#### 4. 查詢信用卡單筆明細紀錄
+### 4. 查詢信用卡單筆明細紀錄
 
 - 查詢類別: `TradeV2Query`
 
@@ -1673,7 +1675,7 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
 
 <br />
 
-#### 5. 下載特店對帳媒體檔
+### 5. 下載特店對帳媒體檔
 
 - 查詢類別: `TradeNoAioQuery`
 
@@ -1703,7 +1705,7 @@ const htmlRedirectPostForm = await payment.checkout(invoice);
 
 <br />
 
-#### 6. 下載信用卡撥款對帳資料檔
+### 6. 下載信用卡撥款對帳資料檔
 
 - 查詢類別: `FundingReconDetail`
 
